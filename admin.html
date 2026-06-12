@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — CEARC</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="login-page">
+
+  <!-- ========== TELA DE LOGIN ========== -->
+  <div class="login-container" id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">
+        <span>🌿</span>
+        <div>
+          <strong>CEARC</strong>
+          <small>Painel Administrativo</small>
+        </div>
+      </div>
+      <h2>Entrar no painel</h2>
+      <p class="login-sub">Acesso restrito a administradores do parque.</p>
+
+      <form id="loginForm">
+        <div class="login-field">
+          <label>Usuário</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="loginUser" placeholder="admin" required />
+          </div>
+        </div>
+        <div class="login-field">
+          <label>Senha</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="loginPass" placeholder="••••••••" required />
+            <button type="button" class="toggle-pass" onclick="toggleSenha()">
+              <i class="fa-solid fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+        <div class="login-erro" id="loginErro" style="display:none">
+          <i class="fa-solid fa-triangle-exclamation"></i> Usuário ou senha incorretos.
+        </div>
+        <button type="submit" class="btn-login">
+          <i class="fa-solid fa-right-to-bracket"></i> Entrar
+        </button>
+      </form>
+
+      <div class="login-hint">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Credenciais padrão: <code>admin</code> / <code>parque2025</code></span>
+      </div>
+
+      <a href="index.html" class="link-voltar">
+        <i class="fa-solid fa-arrow-left"></i> Voltar ao site
+      </a>
+    </div>
+  </div>
+
+  <!-- ========== PAINEL ADMINISTRATIVO ========== -->
+  <div class="admin-layout" id="adminPanel" style="display:none">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span>🌿</span>
+        <div>
+          <strong>CEARC</strong>
+          <small>Admin</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="dashboard">
+          <i class="fa-solid fa-gauge"></i> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-section="reservas">
+          <i class="fa-solid fa-calendar-check"></i> Reservas
+        </a>
+        <a href="#" class="nav-item" data-section="instagram">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+        <a href="#" class="nav-item" data-section="youtube">
+          <i class="fa-brands fa-youtube"></i> YouTube
+        </a>
+        <a href="#" class="nav-item" data-section="trilhas">
+          <i class="fa-solid fa-route"></i> Trilhas
+        </a>
+        <a href="#" class="nav-item" data-section="textos">
+          <i class="fa-solid fa-pen-to-square"></i> Textos do site
+        </a>
+        <a href="#" class="nav-item" data-section="configuracoes">
+          <i class="fa-solid fa-gear"></i> Configurações
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="ver-site">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver site
+        </a>
+        <button onclick="logout()" class="btn-logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="admin-main">
+      <!-- Topbar -->
+      <div class="topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h1 class="topbar-title" id="pageTitle">Dashboard</h1>
+        <div class="topbar-user">
+          <i class="fa-solid fa-circle-user"></i>
+          <span id="adminNomeExibido">Administrador</span>
+        </div>
+      </div>
+
+      <!-- SEÇÃO: DASHBOARD -->
+      <section class="admin-section active" id="sec-dashboard">
+        <div class="boas-vindas">
+          <div>
+            <h2>Olá, <span id="adminNomeDash">Admin</span>! 👋</h2>
+            <p>Bem-vindo ao painel de controle do CEARC - Centro de Educação Ambiental Roberto Civita.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card verde">
+            <i class="fa-solid fa-calendar-check"></i>
+            <div>
+              <strong id="totalReservas">0</strong>
+              <span>Reservas totais</span>
+            </div>
+          </div>
+          <div class="stat-card laranja">
+            <i class="fa-solid fa-hourglass-half"></i>
+            <div>
+              <strong id="reservasPendentes">0</strong>
+              <span>Pendentes</span>
+            </div>
+          </div>
+          <div class="stat-card azul">
+            <i class="fa-brands fa-instagram"></i>
+            <div>
+              <strong id="totalPosts">0</strong>
+              <span>Posts no Instagram</span>
+            </div>
+          </div>
+          <div class="stat-card vermelho">
+            <i class="fa-brands fa-youtube"></i>
+            <div>
+              <strong id="totalVideos">0</strong>
+              <span>Vídeos no YouTube</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-card">
+            <h3>Últimas reservas</h3>
+            <div id="ultimasReservas">
+              <p class="vazio">Nenhuma reserva ainda.</p>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h3>Acesso rápido</h3>
+            <div class="quick-links">
+              <button onclick="irPara('reservas')" class="quick-btn">
+                <i class="fa-solid fa-calendar-check"></i> Gerenciar reservas
+              </button>
+              <button onclick="irPara('instagram')" class="quick-btn">
+                <i class="fa-brands fa-instagram"></i> Adicionar post
+              </button>
+              <button onclick="irPara('youtube')" class="quick-btn">
+                <i class="fa-brands fa-youtube"></i> Adicionar vídeo
+              </button>
+              <button onclick="irPara('textos')" class="quick-btn">
+                <i class="fa-solid fa-pen-to-square"></i> Editar textos
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: RESERVAS -->
+      <section class="admin-section" id="sec-reservas">
+        <div class="sec-header">
+          <h2>Gerenciar Reservas</h2>
+          <button onclick="limparReservas()" class="btn-danger-sm">
+            <i class="fa-solid fa-trash"></i> Limpar todas
+          </button>
+        </div>
+
+        <div class="filtros">
+          <select id="filtroStatus" onchange="renderReservas()">
+            <option value="">Todos os status</option>
+            <option value="pendente">Pendentes</option>
+            <option value="confirmado">Confirmadas</option>
+            <option value="cancelado">Canceladas</option>
+          </select>
+        </div>
+
+        <div id="listaReservas">
+          <p class="vazio">Nenhuma reserva encontrada.</p>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: INSTAGRAM -->
+      <section class="admin-section" id="sec-instagram">
+        <div class="sec-header">
+          <h2>Posts do Instagram</h2>
+        </div>
+        <div class="card-form">
+          <h3>Adicionar novo post</h3>
+          <p class="form-hint">Adicione os posts manualmente enquanto não usa a API do Instagram. Cada card aparece no site na seção "Novidades".</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Emoji / Ícone do post</label>
+              <input type="text" id="instaEmoji" placeholder="🌿" maxlength="4" />
+            </div>
+            <div class="form-group">
+              <label>Cor de fundo</label>
+              <input type="color" id="instaCor" value="#C8E6B0" />
+            </div>
+            <div class="form-group full">
+              <label>Legenda</label>
+              <input type="text" id="instaLegenda" placeholder="Descrição do post..." />
+            </div>
+            <div class="form-group">
+              <label>Data</label>
+              <input type="text" id="instaData" placeholder="Há 2 dias" />
+            </div>
+            <div class="form-group">
+              <label>Curtidas</label>
+              <input type="text" id="instaCurtidas" placeholder="1.2k" />
+            </div>
+            <div class="form-group">
+              <label>Comentários</label>
+              <input type="text" id="instaComentarios" placeholder="48" />
+            </div>
+          </div>
+          <button onclick="adicionarPost()" class="btn-admin-action">
+            <i class="fa-solid fa-plus"></i> Adicionar Post
+          </button>
+        </div>
+
+        <h3 style="margin:28px 0 16px">Posts cadastrados</h3>
+        <div id="listaInsta" class="lista-cards"></div>
+      </section>
+
+      <!-- SEÇÃO: YOUTUBE -->
+      <section class="admin-section" id="sec-youtube">
+        <div class="sec-header">
+          <h2>Vídeos do YouTube</h2>
+        </div>
+        <div class="card-form">
+          <h3>Adicionar novo vídeo</h3>
+          <p class="form-hint">Para vídeos reais, use a YouTube Data API v3 ou adicione manualmente aqui. O card aparece na seção "Novidades" do site.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Emoji / Capa</label>
+              <input type="text" id="ytEmoji" placeholder="🎥" maxlength="4" />
+            </div>
+            <div class="form-group">
+              <label>Cor de fundo</label>
+              <input type="color" id="ytCor" value="#E8F5E9" />
+            </div>
+            <div class="form-group full">
+              <label>Título do vídeo</label>
+              <input type="text" id="ytTitulo" placeholder="Título do vídeo..." />
+            </div>
+            <div class="form-group full">
+              <label>Link do YouTube</label>
+              <input type="url" id="ytLink" placeholder="https://youtube.com/watch?v=..." />
+            </div>
+            <div class="form-group">
+              <label>Visualizações</label>
+              <input type="text" id="ytViews" placeholder="10 mil" />
+            </div>
+            <div class="form-group">
+              <label>Data</label>
+              <input type="text" id="ytData" placeholder="Há 1 semana" />
+            </div>
+            <div class="form-group">
+              <label>Duração</label>
+              <input type="text" id="ytDuracao" placeholder="15:30" />
+            </div>
+          </div>
+          <button onclick="adicionarVideo()" class="btn-admin-action">
+            <i class="fa-solid fa-plus"></i> Adicionar Vídeo
+          </button>
+        </div>
+
+        <h3 style="margin:28px 0 16px">Vídeos cadastrados</h3>
+        <div id="listaYt" class="lista-cards"></div>
+      </section>
+
+      <!-- SEÇÃO: TRILHAS -->
+      <section class="admin-section" id="sec-trilhas">
+        <div class="sec-header">
+          <h2>Trilhas</h2>
+        </div>
+        <div class="card-form">
+          <h3>Adicionar / Editar trilha</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Emoji</label>
+              <input type="text" id="trilhaEmoji" placeholder="🌲" maxlength="4" />
+            </div>
+            <div class="form-group">
+              <label>Cor de fundo</label>
+              <input type="color" id="trilhaCor" value="#C8E6B0" />
+            </div>
+            <div class="form-group full">
+              <label>Nome da trilha</label>
+              <input type="text" id="trilhaNome" placeholder="Trilha da Cachoeira" />
+            </div>
+            <div class="form-group">
+              <label>Nível</label>
+              <select id="trilhaNivel">
+                <option value="facil">Fácil</option>
+                <option value="moderada">Moderada</option>
+                <option value="dificil">Difícil</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Duração</label>
+              <input type="text" id="trilhaDuracao" placeholder="3h" />
+            </div>
+            <div class="form-group">
+              <label>Distância</label>
+              <input type="text" id="trilhaDistancia" placeholder="7 km" />
+            </div>
+            <div class="form-group">
+              <label>Desnível</label>
+              <input type="text" id="trilhaDesnivel" placeholder="200m" />
+            </div>
+            <div class="form-group full">
+              <label>Descrição curta</label>
+              <input type="text" id="trilhaDesc" placeholder="Breve descrição para o card..." />
+            </div>
+            <div class="form-group full">
+              <label>Detalhes completos (modal)</label>
+              <textarea id="trilhaDetalhes" rows="3" placeholder="Informações detalhadas sobre a trilha..."></textarea>
+            </div>
+            <div class="form-group full">
+              <label>O que levar</label>
+              <input type="text" id="trilhaLevar" placeholder="Tênis, água, protetor solar..." />
+            </div>
+          </div>
+          <button onclick="adicionarTrilha()" class="btn-admin-action">
+            <i class="fa-solid fa-plus"></i> Adicionar Trilha
+          </button>
+        </div>
+
+        <h3 style="margin:28px 0 16px">Trilhas cadastradas</h3>
+        <div id="listaTrilhas" class="lista-cards"></div>
+      </section>
+
+      <!-- SEÇÃO: TEXTOS DO SITE -->
+      <section class="admin-section" id="sec-textos">
+        <div class="sec-header">
+          <h2>Textos do Site</h2>
+        </div>
+        <div class="card-form">
+          <div class="form-group">
+            <label>📣 Aviso no topo do site</label>
+            <input type="text" id="txtAviso" placeholder="Texto do aviso..." />
+            <small>Aparece na barra verde escura logo abaixo do banner principal.</small>
+          </div>
+          <div class="form-group">
+            <label>📖 Texto "Sobre o Parque"</label>
+            <textarea id="txtSobre" rows="4" placeholder="Texto sobre o parque..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>🕐 Horários de funcionamento</label>
+            <textarea id="txtHorarios" rows="3" placeholder="Horários..."></textarea>
+            <small>Use Enter para quebrar linha.</small>
+          </div>
+          <div class="form-group">
+            <label>📍 Endereço</label>
+            <input type="text" id="txtEndereco" placeholder="Endereço do parque..." />
+          </div>
+          <div class="form-group">
+            <label>📞 Telefone</label>
+            <input type="text" id="txtTelefone" placeholder="(12) 3456-7890" />
+          </div>
+          <div class="form-group">
+            <label>✉️ E-mail de contato</label>
+            <input type="email" id="txtEmail" placeholder="contato@parque.gov.br" />
+          </div>
+          <button onclick="salvarTextos()" class="btn-admin-action">
+            <i class="fa-solid fa-floppy-disk"></i> Salvar textos
+          </button>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: CONFIGURAÇÕES -->
+      <section class="admin-section" id="sec-configuracoes">
+        <div class="sec-header">
+          <h2>Configurações</h2>
+        </div>
+        <div class="card-form">
+          <h3>Alterar senha de acesso</h3>
+          <p class="form-hint">Por segurança, troque a senha padrão assim que possível.</p>
+          <div class="form-group">
+            <label>Usuário</label>
+            <input type="text" id="cfgUser" placeholder="admin" />
+          </div>
+          <div class="form-group">
+            <label>Nova senha</label>
+            <input type="password" id="cfgSenha" placeholder="Nova senha..." />
+          </div>
+          <div class="form-group">
+            <label>Confirmar nova senha</label>
+            <input type="password" id="cfgSenhaConf" placeholder="Repita a senha..." />
+          </div>
+          <button onclick="salvarSenha()" class="btn-admin-action">
+            <i class="fa-solid fa-lock"></i> Salvar nova senha
+          </button>
+        </div>
+
+        <div class="card-form" style="margin-top:24px">
+          <h3>Dados do site</h3>
+          <p class="form-hint">Cuidado! Estas ações não podem ser desfeitas.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button onclick="exportarDados()" class="btn-outline-admin">
+              <i class="fa-solid fa-download"></i> Exportar dados (JSON)
+            </button>
+            <button onclick="resetarDados()" class="btn-danger">
+              <i class="fa-solid fa-rotate-left"></i> Restaurar dados padrão
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div class="toast" id="toast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
