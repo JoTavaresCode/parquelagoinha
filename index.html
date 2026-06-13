@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CEARC - Centro de Educação Ambiental Roberto Civita</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>" />
   <link rel="stylesheet" href="style.css" />
-  <!-- Google Fonts: fonte elegante para natureza -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- As fontes (Cormorant Garamond + DM Sans) são importadas pelo style.css -->
   <!-- Ícones -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
@@ -18,9 +18,8 @@
       <div class="logo">
         <span class="logo-icon">🌿</span>
         <div>
-          <span class="logo-name">Parque Ambiental</span>
-          <span class="logo-sub">CEARC Lagoinha
-Centro de Educação Ambiental Roberto Civita</span>
+          <span class="logo-name">CEARC Lagoinha</span>
+          <span class="logo-sub">Centro de Educação Ambiental Roberto Civita</span>
         </div>
       </div>
       <nav>
@@ -45,7 +44,7 @@ Centro de Educação Ambiental Roberto Civita</span>
       <div class="hero-overlay"></div>
     </div>
     <div class="hero-content container">
-      <p class="hero-tag">Bem-vindo ao</p>
+      <p class="hero-eyebrow">Bem-vindo ao</p>
       <h1 class="hero-title">Parque <br><em>CEARC LAGOINHA</em></h1>
       <p class="hero-desc">
         Um santuário de vida selvagem, trilhas e experiências únicas no coração da natureza brasileira.
@@ -62,7 +61,7 @@ Centro de Educação Ambiental Roberto Civita</span>
     </div>
     <div class="hero-scroll">
       <span>Role para baixo</span>
-      <i class="fa-solid fa-chevron-down"></i>
+      <span class="hero-scroll-line"></span>
     </div>
   </section>
 
@@ -82,9 +81,10 @@ Centro de Educação Ambiental Roberto Civita</span>
         <p class="section-tag">Nossa história</p>
         <h2>Um refúgio de natureza <em>preservada</em></h2>
         <p class="section-desc" id="sobreTexto">
-          O CEARC - Centro de Educação Ambiental Roberto Civita é um espaço 
+          O CEARC - Centro de Educação Ambiental Roberto Civita é um espaço
           voltado à conscientização e preservação do meio ambiente,
           localizado no Parque da Lagoinha, em Campos do Jordão (CJ), SP.
+        </p>
       </div>
       <div class="sobre-cards">
         <div class="sobre-card">
@@ -133,13 +133,13 @@ Centro de Educação Ambiental Roberto Civita</span>
 
       <!-- FEED DO INSTAGRAM -->
       <div class="tab-content active" id="tab-instagram">
-        <div class="instagram-info">
-          <i class="fa-brands fa-instagram"></i>
-          <div>
+        <div class="social-info-bar">
+          <i class="fa-brands fa-instagram" style="color:#C13584"></i>
+          <div class="info-txt">
             <strong>@cearc.parque.da.lagoinha</strong>
             <span>Siga-nos para ver fotos e vídeos dos últimos eventos!</span>
           </div>
-          <a href="http://instagram.com/cearc.parque.da.lagoinha/" target="_blank" class="btn btn-insta">Seguir no Instagram</a>
+          <a href="https://instagram.com/cearc.parque.da.lagoinha/" target="_blank" class="btn-insta">Seguir no Instagram</a>
         </div>
 
         <!-- Grade de posts do Instagram — conteúdo gerenciado pelo admin -->
@@ -147,45 +147,24 @@ Centro de Educação Ambiental Roberto Civita</span>
           <!-- Os cards são gerados pelo script.js com dados do admin -->
         </div>
 
-        <!-- Embed alternativo: widget do Instagram via Elfsight ou similar -->
-        <div class="social-embed-hint">
-          <i class="fa-solid fa-circle-info"></i>
-          <p>
-            <strong>Dica para desenvolvedora:</strong> Para exibir posts reais do Instagram, 
-            você pode usar serviços como 
-            <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
-<script src="https://elfsightcdn.com/platform.js" async></script>
-<div class="elfsight-app-74d1ea57-e94b-41ac-b123-f6dbf0fa38ed" data-elfsight-app-lazy></div>
-            
-            <a href="https://elfsight.com/instagram-feed-widget/" target="_blank">Elfsight</a> 
-            ou a <a href="https://developers.facebook.com/docs/instagram-basic-display-api" target="_blank">API oficial do Instagram</a>.
-            Por enquanto, os posts abaixo são gerenciados pelo painel admin.
-          </p>
-        </div>
+        <!-- Feed real do Instagram (widget Elfsight) -->
+        <script src="https://elfsightcdn.com/platform.js" async></script>
+        <div class="elfsight-app-74d1ea57-e94b-41ac-b123-f6dbf0fa38ed" data-elfsight-app-lazy></div>
       </div>
 
       <!-- VÍDEOS DO YOUTUBE -->
       <div class="tab-content" id="tab-youtube">
-        <div class="youtube-info">
-          <i class="fa-brands fa-youtube"></i>
-          <div>
+        <div class="social-info-bar">
+          <i class="fa-brands fa-youtube" style="color:#CC0000"></i>
+          <div class="info-txt">
             <strong>Parque CEARC LAGOINHA — Canal Oficial</strong>
             <span>Vídeos sobre trilhas, fauna, flora e eventos especiais</span>
           </div>
-          <a href="https://youtube.com/cearcparquedalagoinha" target="_blank" class="btn btn-yt">Ver Canal</a>
+          <a href="https://youtube.com/@cearcparquedalagoinha" target="_blank" class="btn-yt">Ver Canal</a>
         </div>
 
         <div class="yt-grid" id="ytGrid">
           <!-- Vídeos gerenciados pelo admin -->
-        </div>
-
-        <div class="social-embed-hint">
-          <i class="fa-solid fa-circle-info"></i>
-          <p>
-            <strong>Dica:</strong> Para vídeos reais do YouTube, use a 
-            <a href="https://developers.google.com/youtube/v3" target="_blank">YouTube Data API v3</a> 
-            (gratuita com conta Google) para buscar automaticamente os últimos vídeos do seu canal.
-          </p>
         </div>
       </div>
     </div>
@@ -259,10 +238,7 @@ Centro de Educação Ambiental Roberto Civita</span>
               <label for="trilha">Trilha de interesse *</label>
               <select id="trilha" name="trilha" required>
                 <option value="">Selecione uma trilha</option>
-                <option value="cachoeira">Trilha da Cachoeira — Fácil (2h)</option>
-                <option value="mirante">Trilha do Mirante — Moderada (4h)</option>
-                <option value="serrana">Trilha Serrana — Difícil (7h)</option>
-                <option value="noturna">Trilha Noturna — Moderada (3h)</option>
+                <!-- As opções são preenchidas pelo script.js com as trilhas cadastradas no admin -->
               </select>
             </div>
 
@@ -324,17 +300,18 @@ Centro de Educação Ambiental Roberto Civita</span>
             </div>
           </div>
           <div class="contato-redes">
-            <a href="#" class="rede-social instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" class="rede-social youtube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="#" class="rede-social facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://instagram.com/cearc.parque.da.lagoinha/" target="_blank" class="rede-social instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://youtube.com/@cearcparquedalagoinha" target="_blank" class="rede-social youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
           </div>
         </div>
-        <!-- Mapa fictício / embed do Google Maps -->
-        <div class="mapa-placeholder">
-          <i class="fa-solid fa-map-location-dot"></i>
-          <p>Mapa do parque</p>
-          <small>Cole aqui o embed do Google Maps:<br>
-          Maps → Compartilhar → Incorporar mapa → copie o &lt;iframe&gt;</small>
+        <!-- Mapa do Google Maps -->
+        <div class="mapa-embed">
+          <iframe
+            src="https://maps.google.com/maps?q=Parque%20da%20Lagoinha%2C%20Campos%20do%20Jord%C3%A3o%2C%20SP&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            width="100%" height="320" style="border:0;border-radius:14px;display:block"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa — Parque da Lagoinha">
+          </iframe>
         </div>
       </div>
     </div>

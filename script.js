@@ -241,12 +241,13 @@ function renderizarInstagram() {
 
   grid.innerHTML = posts.map(post => `
     <div class="insta-card" onclick="abrirLinkInsta()">
-      <div class="insta-card-bg" style="background:${post.cor || '#C8E6B0'}">
-        ${post.emoji || '🌿'}
+      <div class="insta-card-media" style="background:${post.cor || '#C8E6B0'}">
+        <span class="insta-placeholder">${post.emoji || '🌿'}</span>
+        <span class="insta-tag">Instagram</span>
       </div>
-      <div class="insta-card-overlay">
-        <p>${post.legenda || ''}</p>
-        <div class="insta-likes">
+      <div class="insta-card-body">
+        <p class="insta-texto">${post.legenda || ''}</p>
+        <div class="insta-card-meta">
           <span>❤️ ${post.curtidas || '0'}</span>
           <span>💬 ${post.comentarios || '0'}</span>
           <span>${post.data || ''}</span>
@@ -257,7 +258,7 @@ function renderizarInstagram() {
 }
 
 function abrirLinkInsta() {
-  window.open('https://instagram.com', '_blank');
+  window.open('https://instagram.com/cearc.parque.da.lagoinha/', '_blank');
 }
 
 // ============================================================
@@ -278,11 +279,11 @@ function renderizarYoutube() {
   grid.innerHTML = videos.map(video => `
     <div class="yt-card">
       <div class="yt-thumb" style="background:${video.cor || '#E8F5E9'}" onclick="window.open('${video.link || 'https://youtube.com'}','_blank')">
-        <span style="font-size:3.5rem">${video.emoji || '🎥'}</span>
-        <div class="yt-play-btn">
+        <span class="yt-placeholder">${video.emoji || '🎥'}</span>
+        <div class="yt-play">
           <i class="fa-solid fa-play"></i>
         </div>
-        <span style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.7);color:#fff;font-size:0.75rem;padding:3px 8px;border-radius:4px">${video.duracao || ''}</span>
+        <span class="yt-duration">${video.duracao || ''}</span>
       </div>
       <div class="yt-info">
         <h4>${video.titulo || 'Vídeo sem título'}</h4>
@@ -325,6 +326,19 @@ function renderizarTrilhas() {
   `).join('');
 }
 
+// Preenche o select de trilhas do formulário de reserva
+// com as trilhas cadastradas (admin ou padrão)
+function renderizarOpcoesTrilhas() {
+  const select = document.getElementById('trilha');
+  if (!select) return;
+
+  const trilhas = dados.trilhas || [];
+  select.innerHTML = '<option value="">Selecione uma trilha</option>' +
+    trilhas.map(t =>
+      `<option value="${t.nome}">${t.nome} — ${t.nivelLabel || ''} (${t.duracao || ''})</option>`
+    ).join('');
+}
+
 // ============================================================
 // 7. MODAL DE TRILHA
 // ============================================================
@@ -363,7 +377,7 @@ function abrirModalTrilha(id) {
       <strong style="font-size:0.82rem;text-transform:uppercase;letter-spacing:1px;color:#4A7C2F">O que levar</strong>
       <p style="font-size:0.88rem;color:#555;margin-top:6px">${trilha.recomendacoes}</p>
     </div>
-    <a href="#reserva" onclick="closeModal()" class="btn btn-primary" style="width:100%;justify-content:center;">
+    <a href="#reserva" onclick="reservarTrilha('${(trilha.nome || '').replace(/'/g, "\\'")}')" class="btn btn-primary" style="width:100%;justify-content:center;">
       <i class="fa-solid fa-leaf"></i> Reservar esta trilha
     </a>
   `;
@@ -374,6 +388,42 @@ function abrirModalTrilha(id) {
 function closeModal() {
   document.getElementById('modalOverlay').classList.remove('open');
 }
+
+// Fecha o modal e já deixa a trilha escolhida no formulário
+function reservarTrilha(nomeTrilha) {
+  closeModal();
+  const select = document.getElementById('trilha');
+  if (select && nomeTrilha) select.value = nomeTrilha;
+}
+
+// Abre o modal com os termos de visitação
+function abrirTermos() {
+  const conteudo = document.getElementById('modalContent');
+  conteudo.innerHTML = `
+    <div class="modal-trilha-header">
+      <div style="font-size:3rem;margin-bottom:8px">📋</div>
+      <h3>Termos de Visitação</h3>
+    </div>
+    <div style="color:#555;font-size:0.9rem;line-height:1.8;margin-top:16px">
+      <p style="margin-bottom:12px"><strong>1.</strong> Todas as trilhas devem ser percorridas com acompanhamento de guia credenciado pelo parque.</p>
+      <p style="margin-bottom:12px"><strong>2.</strong> É proibido alimentar, tocar ou perseguir animais silvestres.</p>
+      <p style="margin-bottom:12px"><strong>3.</strong> Não é permitido retirar plantas, flores, sementes ou qualquer elemento natural do parque.</p>
+      <p style="margin-bottom:12px"><strong>4.</strong> Todo lixo produzido durante a visita deve ser levado de volta pelo visitante.</p>
+      <p style="margin-bottom:12px"><strong>5.</strong> Crianças menores de 12 anos devem estar acompanhadas por um responsável.</p>
+      <p style="margin-bottom:12px"><strong>6.</strong> O cancelamento da reserva é gratuito até 48 horas antes da visita.</p>
+      <p style="margin-bottom:12px"><strong>7.</strong> Em caso de chuva forte, as trilhas podem ser canceladas por segurança — a reserva será remarcada sem custo.</p>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+// Liga os links de termos ao modal
+document.querySelectorAll('.link-termos').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    abrirTermos();
+  });
+});
 
 // Fecha modal ao clicar fora
 document.getElementById('modalOverlay').addEventListener('click', function (e) {
@@ -542,6 +592,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderizarInstagram();
   renderizarYoutube();
   renderizarTrilhas();
+  renderizarOpcoesTrilhas();
 
   // Pequeno delay para a animação de entrada funcionar
   setTimeout(() => {
