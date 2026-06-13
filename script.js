@@ -481,6 +481,11 @@ if (inputTel) {
   });
 }
 
+// E-mail que recebe as reservas (via FormSubmit.co — gratuito).
+// Na PRIMEIRA reserva enviada, o FormSubmit manda um e-mail de
+// confirmação para este endereço; é preciso clicar no link para ativar.
+const EMAIL_RESERVAS = 'josiellitavares2021@gmail.com';
+
 // Submissão do formulário
 document.getElementById('reservaForm').addEventListener('submit', function (e) {
   e.preventDefault();
@@ -503,6 +508,26 @@ document.getElementById('reservaForm').addEventListener('submit', function (e) {
   };
   reservas.push(novaReserva);
   localStorage.setItem('parque_reservas', JSON.stringify(reservas));
+
+  // Envia a reserva por e-mail para o parque (não trava o site se falhar)
+  fetch('https://formsubmit.co/ajax/' + EMAIL_RESERVAS, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      _subject: '🌿 Nova reserva: ' + nome + ' — ' + novaReserva.trilha,
+      _template: 'table',
+      'Nome': nome,
+      'E-mail do visitante': novaReserva.email,
+      'Telefone': novaReserva.telefone,
+      'Data da visita': novaReserva.data,
+      'Numero de pessoas': novaReserva.pessoas,
+      'Trilha': novaReserva.trilha,
+      'Observacoes': novaReserva.observacoes || '—'
+    })
+  })
+    .then(r => r.json())
+    .then(resp => console.log('E-mail da reserva enviado:', resp))
+    .catch(err => console.warn('Falha ao enviar e-mail da reserva:', err));
 
   // Mostra mensagem de sucesso
   document.getElementById('nomeConfirm').textContent = nome;
