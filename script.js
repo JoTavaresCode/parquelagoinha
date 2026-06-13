@@ -484,7 +484,7 @@ if (inputTel) {
 // E-mail que recebe as reservas (via FormSubmit.co — gratuito).
 // Na PRIMEIRA reserva enviada, o FormSubmit manda um e-mail de
 // confirmação para este endereço; é preciso clicar no link para ativar.
-const EMAIL_RESERVAS = 'josiellitavares2021@gmail.com';
+const EMAIL_RESERVAS = 'contato@cearc.com.br';
 
 // Submissão do formulário
 document.getElementById('reservaForm').addEventListener('submit', function (e) {
